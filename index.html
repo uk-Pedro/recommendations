@@ -1,0 +1,33 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Recommendations</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 700px; margin: 0 auto; padding: 1.5rem; line-height: 1.5; color: #222; }
+    .disclosure { font-size: .9rem; color: #555; border-left: 3px solid #ccc; padding-left: .75rem; }
+    .product { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+    .product h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
+    .btn { display: inline-block; background: #ffd814; color: #111; padding: .5rem 1rem; border-radius: 6px; text-decoration: none; font-weight: 600; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #181818; color: #eee; }
+      .disclosure { color: #aaa; border-color: #555; }
+      .product { border-color: #444; }
+    }
+  </style>
+</head>
+<body>
+  <h1>My Recommendations</h1>
+  <p class="disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
+  {% for p in site.data.products %}
+  <div class="product">
+    <h2>{{ p.title }}</h2>
+    <p>{{ p.blurb }}</p>
+    <a class="btn" href="{{ p.url }}" rel="sponsored nofollow noopener" target="_blank">View on Amazon</a>
+  </div>
+  {% endfor %}
+</body>
+</html>
